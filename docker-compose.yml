@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  web:
+    image: php:8.2-apache
+    container_name: pr7_apache
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    command: >
+      bash -c "docker-php-ext-install pdo pdo_mysql &&
+               apache2-foreground"
+
+  db:
+    image: mariadb:10.11
+    container_name: pr7_mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root1234
+      MYSQL_DATABASE: botiga
+      MYSQL_USER: usuari
+      MYSQL_PASSWORD: passwd1234
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./sql/botiga.sql:/docker-entrypoint-initdb.d/botiga.sql
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

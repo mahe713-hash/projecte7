@@ -1,0 +1,330 @@
+/* ============================================
+   css/estils.css - Estils unificats
+   Pràctica 7 - PHP i PDO
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500&display=swap');
+
+/* --- Variables CSS globals --- */
+:root {
+    --bg-main:       #0d0f14;
+    --bg-card:       #141720;
+    --bg-nav:        #0a0c10;
+    --border:        #252a38;
+    --accent:        #00e5a0;
+    --accent-hover:  #00ffb3;
+    --danger:        #ff4757;
+    --danger-hover:  #ff6b81;
+    --edit:          #3d8bff;
+    --edit-hover:    #5a9fff;
+    --text-main:     #e8ecf4;
+    --text-muted:    #6b7591;
+    --text-label:    #a0aabe;
+    --font-display:  'Rajdhani', sans-serif;
+    --font-body:     'Inter', sans-serif;
+    --radius:        8px;
+    --shadow:        0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* --- Reset bàsic --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 14px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background: var(--bg-nav);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-right: 12px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-group-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-left: 8px;
+}
+
+.nav-links a {
+    color: var(--text-label);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.nav-links a:hover {
+    background: rgba(0,229,160,0.1);
+    color: var(--accent);
+}
+
+.nav-sep {
+    color: var(--border);
+    font-size: 18px;
+    margin: 0 4px;
+}
+
+/* --- Contenidor principal --- */
+.container {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 0 24px;
+    flex: 1;
+}
+
+/* --- Card --- */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+/* Card de formulari */
+.card-form {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 36px 40px;
+}
+
+.card-form h2 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+}
+
+/* --- Taula --- */
+.taula {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.taula thead tr {
+    background: rgba(0,229,160,0.05);
+    border-bottom: 1px solid var(--border);
+}
+
+.taula th {
+    padding: 12px 16px;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.taula td {
+    padding: 11px 16px;
+    border-bottom: 1px solid rgba(37,42,56,0.6);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+.taula tbody tr:hover {
+    background: rgba(255,255,255,0.025);
+}
+
+.taula tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.text-center { text-align: center; color: var(--text-muted); padding: 40px; }
+
+/* --- Badges --- */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge-dev {
+    background: rgba(61,139,255,0.15);
+    color: var(--edit);
+    border: 1px solid rgba(61,139,255,0.3);
+}
+
+.badge-null {
+    background: rgba(107,117,145,0.15);
+    color: var(--text-muted);
+    border: 1px solid rgba(107,117,145,0.2);
+}
+
+/* --- Botons --- */
+.btn {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s, transform 0.1s;
+    font-family: var(--font-body);
+    white-space: nowrap;
+}
+
+.btn:hover { transform: translateY(-1px); }
+
+.btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 600;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-edit {
+    background: rgba(61,139,255,0.15);
+    color: var(--edit);
+    border: 1px solid rgba(61,139,255,0.3);
+}
+.btn-edit:hover { background: var(--edit); color: #fff; }
+
+.btn-danger {
+    background: rgba(255,71,87,0.12);
+    color: var(--danger);
+    border: 1px solid rgba(255,71,87,0.25);
+}
+.btn-danger:hover { background: var(--danger); color: #fff; }
+
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.accions { display: flex; gap: 6px; align-items: center; }
+
+/* --- Formularis --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-label);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 14px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+}
+
+.form-group input::placeholder { color: var(--text-muted); }
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,229,160,0.12);
+}
+
+.form-group select option {
+    background: var(--bg-card);
+    color: var(--text-main);
+}
+
+/* Input date calendar icon color */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.5);
+    cursor: pointer;
+}
+
+.form-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-cancel {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.15s;
+}
+.btn-cancel:hover { color: var(--text-main); }
+
+/* --- Footer --- */
+.footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
